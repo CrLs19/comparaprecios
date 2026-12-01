@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_ComparaPrecios" targetNamespace="urn:utp:comparaprecios:bpm">
+  <bpmn:process id="Proceso_Comparabilidad" name="Comparabilidad de antecedentes de compra" isExecutable="false">
+    <bpmn:documentation>Modelo de negocio de consulta de antecedentes de contratación. Se representa el camino en el que la OECE atiende la búsqueda. El flujo de orquestación detalla los errores técnicos.</bpmn:documentation>
+    <bpmn:laneSet id="Responsables">
+      <bpmn:lane id="Analista" name="Analista de logística">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Solicitar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Revisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fin</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Aplicacion" name="ComparaPrecios">
+        <bpmn:flowNodeRef>Recuperar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evaluar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ajustar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Registrar</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Solicitar" name="Solicitar antecedentes de compra">
+      <bpmn:documentation>El analista indica el término, el rango de años y, opcionalmente, el modelo del bien.</bpmn:documentation>
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Recuperar" name="Recuperar los procesos y detalles de la OECE">
+      <bpmn:documentation>La aplicación obtiene registros de búsqueda, filtra por año y recupera los detalles disponibles de la OECE.</bpmn:documentation>
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:subProcess id="Evaluar" name="Clasificar cada antecedente">
+      <bpmn:documentation>El estado se determina para cada antecedente a partir de sus datos y reglas de comparabilidad. Una consulta puede contener antecedentes de los tres estados.</bpmn:documentation>
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true">
+        <bpmn:loopCardinality>count(antecedentes)</bpmn:loopCardinality>
+      </bpmn:multiInstanceLoopCharacteristics>
+      <bpmn:startEvent id="IniCaso">
+        <bpmn:outgoing>S01</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:exclusiveGateway id="Estado" gatewayDirection="Diverging">
+        <bpmn:documentation>Descartado: se cumple alguna regla D1–D3. Revisión: sin regla de descarte, se cumple al menos una de R1–R5. Utilizable: no se cumple ninguna de las anteriores.</bpmn:documentation>
+        <bpmn:incoming>S01</bpmn:incoming>
+        <bpmn:outgoing>S02</bpmn:outgoing>
+        <bpmn:outgoing>S03</bpmn:outgoing>
+        <bpmn:outgoing>S04</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="Utilizar" name="Calcular el precio por unidad">
+        <bpmn:documentation>El precio unitario se calcula dividiendo el monto adjudicado entre la cantidad.</bpmn:documentation>
+        <bpmn:incoming>S02</bpmn:incoming>
+        <bpmn:outgoing>S05</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="Senalar" name="Conservar el motivo de revisión">
+        <bpmn:incoming>S03</bpmn:incoming>
+        <bpmn:outgoing>S06</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="Excluir" name="Conservar el motivo de descarte">
+        <bpmn:incoming>S04</bpmn:incoming>
+        <bpmn:outgoing>S07</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="Unir" gatewayDirection="Converging">
+        <bpmn:incoming>S05</bpmn:incoming>
+        <bpmn:incoming>S06</bpmn:incoming>
+        <bpmn:incoming>S07</bpmn:incoming>
+        <bpmn:outgoing>S08</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:endEvent id="FinCaso">
+        <bpmn:incoming>S08</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="S01" sourceRef="IniCaso" targetRef="Estado"/>
+      <bpmn:sequenceFlow id="S02" sourceRef="Estado" targetRef="Utilizar" name="Utilizable">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">estado = 'UTILIZABLE'</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="S03" sourceRef="Estado" targetRef="Senalar" name="Revisión">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">estado = 'REVISION'</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="S04" sourceRef="Estado" targetRef="Excluir" name="Descartado">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">estado = 'DESCARTADO'</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="S05" sourceRef="Utilizar" targetRef="Unir"/>
+      <bpmn:sequenceFlow id="S06" sourceRef="Senalar" targetRef="Unir"/>
+      <bpmn:sequenceFlow id="S07" sourceRef="Excluir" targetRef="Unir"/>
+      <bpmn:sequenceFlow id="S08" sourceRef="Unir" targetRef="FinCaso"/>
+    </bpmn:subProcess>
+    <bpmn:task id="Ajustar" name="Ajustar los precios utilizables por lote">
+      <bpmn:documentation>Con el filtro de modelo aplicado cuando corresponde, la API solicita los ajustes de todos los utilizables al microservicio en una sola llamada. El microservicio consulta las series de IPC y tipo de cambio del BCRP. Si el ajuste falla, se conserva el precio original y se informa una advertencia.</bpmn:documentation>
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Registrar" name="Registrar y mostrar resultados y avisos">
+      <bpmn:documentation>Registrar los resultados de la consulta y mostrar los estados, motivos, importes y advertencias disponibles.</bpmn:documentation>
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Revisar" name="Consultar resultados y revisar los casos ambiguos, si los hay">
+      <bpmn:documentation>El analista puede consultar el registro fuente de los casos ambiguos para su evaluación profesional. La aplicación no reasigna automáticamente la clasificación por una decisión del analista.</bpmn:documentation>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Fin">
+      <bpmn:incoming>F07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Inicio" targetRef="Solicitar"/>
+    <bpmn:sequenceFlow id="F02" sourceRef="Solicitar" targetRef="Recuperar"/>
+    <bpmn:sequenceFlow id="F03" sourceRef="Recuperar" targetRef="Evaluar"/>
+    <bpmn:sequenceFlow id="F04" sourceRef="Evaluar" targetRef="Ajustar"/>
+    <bpmn:sequenceFlow id="F05" sourceRef="Ajustar" targetRef="Registrar"/>
+    <bpmn:sequenceFlow id="F06" sourceRef="Registrar" targetRef="Revisar"/>
+    <bpmn:sequenceFlow id="F07" sourceRef="Revisar" targetRef="Fin"/>
+    <bpmn:textAnnotation id="AvisoAjuste">
+      <bpmn:text>Si el ajuste IPC/TC falla, se conserva el precio original y se muestra una advertencia.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="VinculoAviso" sourceRef="Ajustar" targetRef="AvisoAjuste" associationDirection="None"/>
+  </bpmn:process>
+  <bpmn:collaboration id="Colaboracion">
+    <bpmn:participant id="Participante" name="ComparaPrecios Perú" processRef="Proceso_Comparabilidad"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagrama" name="Comparabilidad de antecedentes de compra">
+    <bpmndi:BPMNPlane id="Plano" bpmnElement="Colaboracion">
+      <bpmndi:BPMNShape id="DI_Participante" bpmnElement="Participante" isHorizontal="true">
+        <dc:Bounds x="26" y="72" width="1266" height="575"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Analista" bpmnElement="Analista" isHorizontal="true">
+        <dc:Bounds x="58" y="72" width="1234" height="151"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Aplicacion" bpmnElement="Aplicacion" isHorizontal="true">
+        <dc:Bounds x="58" y="223" width="1234" height="424"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Inicio" bpmnElement="Inicio">
+        <dc:Bounds x="115" y="132" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Solicitar" bpmnElement="Solicitar">
+        <dc:Bounds x="180" y="113" width="178" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Recuperar" bpmnElement="Recuperar">
+        <dc:Bounds x="180" y="411" width="178" height="78"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Evaluar" bpmnElement="Evaluar" isExpanded="true">
+        <dc:Bounds x="400" y="277" width="520" height="340"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_IniCaso" bpmnElement="IniCaso">
+        <dc:Bounds x="420" y="437" width="26" height="26"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Estado" bpmnElement="Estado" isMarkerVisible="true">
+        <dc:Bounds x="489" y="425" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Utilizar" bpmnElement="Utilizar">
+        <dc:Bounds x="609" y="330" width="177" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Senalar" bpmnElement="Senalar">
+        <dc:Bounds x="609" y="417" width="177" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Excluir" bpmnElement="Excluir">
+        <dc:Bounds x="609" y="504" width="177" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Unir" bpmnElement="Unir" isMarkerVisible="true">
+        <dc:Bounds x="809" y="425" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_FinCaso" bpmnElement="FinCaso">
+        <dc:Bounds x="878" y="437" width="26" height="26"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Ajustar" bpmnElement="Ajustar">
+        <dc:Bounds x="952" y="405" width="139" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Registrar" bpmnElement="Registrar">
+        <dc:Bounds x="1124" y="398" width="140" height="104"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Revisar" bpmnElement="Revisar">
+        <dc:Bounds x="992" y="103" width="218" height="90"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Fin" bpmnElement="Fin">
+        <dc:Bounds x="1240" y="132" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_F01" bpmnElement="F01">
+        <di:waypoint x="147" y="148"/>
+        <di:waypoint x="180" y="148"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F02" bpmnElement="F02">
+        <di:waypoint x="269" y="183"/>
+        <di:waypoint x="269" y="411"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F03" bpmnElement="F03">
+        <di:waypoint x="358" y="450"/>
+        <di:waypoint x="400" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F04" bpmnElement="F04">
+        <di:waypoint x="920" y="450"/>
+        <di:waypoint x="952" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F05" bpmnElement="F05">
+        <di:waypoint x="1091" y="450"/>
+        <di:waypoint x="1124" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F06" bpmnElement="F06">
+        <di:waypoint x="1194" y="398"/>
+        <di:waypoint x="1194" y="266"/>
+        <di:waypoint x="1101" y="266"/>
+        <di:waypoint x="1101" y="193"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F07" bpmnElement="F07">
+        <di:waypoint x="1210" y="148"/>
+        <di:waypoint x="1240" y="148"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S01" bpmnElement="S01">
+        <di:waypoint x="446" y="450"/>
+        <di:waypoint x="489" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S02" bpmnElement="S02">
+        <di:waypoint x="514" y="425"/>
+        <di:waypoint x="514" y="363"/>
+        <di:waypoint x="609" y="363"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="526" y="342" width="75" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S03" bpmnElement="S03">
+        <di:waypoint x="539" y="450"/>
+        <di:waypoint x="609" y="450"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="542" y="426" width="66" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S04" bpmnElement="S04">
+        <di:waypoint x="514" y="475"/>
+        <di:waypoint x="514" y="537"/>
+        <di:waypoint x="609" y="537"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="521" y="514" width="84" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S05" bpmnElement="S05">
+        <di:waypoint x="786" y="363"/>
+        <di:waypoint x="834" y="363"/>
+        <di:waypoint x="834" y="425"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S06" bpmnElement="S06">
+        <di:waypoint x="786" y="450"/>
+        <di:waypoint x="809" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S07" bpmnElement="S07">
+        <di:waypoint x="786" y="537"/>
+        <di:waypoint x="834" y="537"/>
+        <di:waypoint x="834" y="475"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_S08" bpmnElement="S08">
+        <di:waypoint x="859" y="450"/>
+        <di:waypoint x="878" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DI_AvisoAjuste" bpmnElement="AvisoAjuste">
+        <dc:Bounds x="953" y="543" width="301" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_VinculoAviso" bpmnElement="VinculoAviso">
+        <di:waypoint x="1021.5" y="495"/>
+        <di:waypoint x="1021.5" y="543"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

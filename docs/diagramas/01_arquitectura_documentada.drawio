@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="arq-remota" name="Arquitectura">
+    <mxGraphModel dx="1200" dy="750" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="750" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="Arquitectura de ComparaPrecios Perú" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=31;fontColor=#16343A;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="30" y="15" width="930" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="modo" value="Configuración predeterminada de la demostración · ajuste.modo=remoto" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#48646A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="61" width="1060" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="navegador" value="Dashboard en el navegador&#10;HTML y JavaScript" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#F4F7F7;strokeColor=#A4B4B6;fontColor=#16343A;fontSize=17;fontStyle=1;strokeWidth=1.6;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="155" y="100" width="294" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="principal" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#F0F8F5;strokeColor=#79AFA2;strokeWidth=2;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="30" y="224" width="545" height="397" as="geometry" />
+        </mxCell>
+        <mxCell id="principal-titulo" value="API principal  ·  puerto 8080" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=22;fontColor=#116858;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" parent="principal" vertex="1">
+          <mxGeometry x="21" y="14" width="500" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="principal-tech" value="Spring Boot  ·  consultas y clasificación" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="principal" vertex="1">
+          <mxGeometry x="22" y="44" width="492" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="orquestador" value="API y orquestación&#10;OrquestadorConsulta&#10;S1 · Búsqueda   S2 · Detalle" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=16;fontStyle=1;strokeWidth=1.6;spacing=3;" parent="principal" vertex="1">
+          <mxGeometry x="24" y="86" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente-ajuste" value="AjusteRemoto&#10;Cliente HTTP" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=16;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="principal" vertex="1">
+          <mxGeometry x="342" y="86" width="178" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="adaptador-oece" value="OeceAdapter&#10;S9 · Integración" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=16;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="principal" vertex="1">
+          <mxGeometry x="22" y="223" width="148" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="reglas" value="Modelo, reglas&#10;y precio unitario&#10;S4–S6" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=15;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="principal" vertex="1">
+          <mxGeometry x="184" y="223" width="164" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="trazabilidad" value="Trazabilidad&#10;S8 · Registro con JPA" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=15;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="principal" vertex="1">
+          <mxGeometry x="364" y="223" width="157" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="Historial de consultas&#10;H2 en memoria" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=9;fillColor=#FFFFFF;strokeColor=#64A597;strokeWidth=1.6;fontSize=15;spacingTop=6;" parent="principal" vertex="1">
+          <mxGeometry x="352" y="319" width="181" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="microservicio" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#E6F3EF;strokeColor=#73A99D;strokeWidth=2;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="685" y="224" width="485" height="317" as="geometry" />
+        </mxCell>
+        <mxCell id="ms-titulo" value="ajuste-service  ·  puerto 8081" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=22;fontColor=#116858;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" parent="microservicio" vertex="1">
+          <mxGeometry x="21" y="14" width="449" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="ms-tech" value="Spring Boot  ·  S3 Ajuste temporal" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" parent="microservicio" vertex="1">
+          <mxGeometry x="22" y="44" width="450" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" value="AjusteController&#10;GET /api/v1/ajustes&#10;POST /api/v1/ajustes/lote" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=15;fontStyle=1;strokeWidth=1.6;spacing=3;" parent="microservicio" vertex="1">
+          <mxGeometry x="20" y="86" width="199" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="servicio" value="ServicioAjuste&#10;Ajuste individual&#10;y por lote" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=16;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="microservicio" vertex="1">
+          <mxGeometry x="261" y="86" width="200" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="calculadora" value="CalculadoraAjuste&#10;S7 · Cálculo de montos" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=15;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="microservicio" vertex="1">
+          <mxGeometry x="20" y="223" width="199" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="adaptador-bcrp" value="BcrpAdapter&#10;S10 · Lectura de series" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#64A597;fontColor=#16343A;fontSize=15;fontStyle=0;strokeWidth=1.6;spacing=3;" parent="microservicio" vertex="1">
+          <mxGeometry x="261" y="223" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="oece" value="OECE&#10;E1 · Búsqueda de procesos&#10;E2 · Detalle por OCID" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#EAF3F8;strokeColor=#6791A6;fontColor=#285C79;fontSize=16;fontStyle=1;strokeWidth=1.6;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="31" y="660" width="250" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="bcrp" value="BCRPData&#10;E3 · Series económicas&#10;IPC de Lima y tipo de cambio" style="fontFamily=Helvetica;fontSize=16;fontColor=#16343A;whiteSpace=wrap;html=0;rounded=1;arcSize=9;fillColor=#EAF3F8;strokeColor=#6791A6;fontColor=#285C79;fontSize=16;fontStyle=1;strokeWidth=1.6;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="921" y="660" width="250" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="web-rest" value="HTTP / JSON" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="navegador" target="principal">
+          <mxGeometry relative="1" x="0" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="api-remoto" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="orquestador" target="cliente-ajuste">
+          <mxGeometry relative="1" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="remoto-ms" value="HTTP / JSON" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#116858;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#116858;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="cliente-ajuste" target="controller">
+          <mxGeometry relative="1" x="0" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="api-oece" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.31;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="orquestador" target="adaptador-oece">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <Array as="points">
+              <mxPoint x="125.3" y="416" />
+              <mxPoint x="126" y="416" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-reglas" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.55;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="orquestador" target="reglas">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <Array as="points">
+              <mxPoint x="180.5" y="420" />
+              <mxPoint x="296" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-traza" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.81;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="orquestador" target="trazabilidad">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <Array as="points">
+              <mxPoint x="240.3" y="406" />
+              <mxPoint x="472.5" y="406" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="traza-h2" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="trazabilidad" target="h2">
+          <mxGeometry relative="1" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="entrada-servicio" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="controller" target="servicio">
+          <mxGeometry relative="1" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="servicio-calculo" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.23;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="servicio" target="calculadora">
+          <mxGeometry relative="1" x="0" y="0" as="geometry">
+            <Array as="points">
+              <mxPoint x="992" y="418" />
+              <mxPoint x="804.5" y="418" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="servicio-bcrp" value="" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#48646A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#48646A;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="servicio" target="adaptador-bcrp">
+          <mxGeometry relative="1" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="consulta-oece" value="HTTPS" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#285C79;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#285C79;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="adaptador-oece" target="oece">
+          <mxGeometry relative="1" x="0.69" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="consulta-bcrp" value="HTTPS" style="rounded=0;html=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#285C79;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=15;fontColor=#285C79;labelBackgroundColor=#FFFFFF;orthogonalLoop=1;noJump=1;" parent="1" edge="1" source="adaptador-bcrp" target="bcrp">
+          <mxGeometry relative="1" x="0.69" y="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
