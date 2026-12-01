@@ -14,27 +14,25 @@ y calcula referencias separadas de ajuste con IPC y tipo de cambio del BCRP.
 - H2 en memoria para desarrollo; perfil PostgreSQL configurable.
 - Interfaz HTML y JavaScript.
 
-Es una aplicación Spring Boot con módulos internos y dos fuentes externas.
-Esta entrega no acredita microservicios desplegados de forma independiente.
+La aplicación principal (puerto 8080) consulta a OECE. En el modo predeterminado
+(`ajuste.modo=remoto`), delega los ajustes por HTTP al microservicio
+`ajuste-service` (puerto 8081), que consulta al BCRP. El contrato y el
+comportamiento ante fallos se describen en la [guía del microservicio](docs/MICROSERVICIO.md).
 
-## Ejecutar en Windows
+## Ejecutar la aplicación y el microservicio
 
-Instalar un **JDK 17**, comprobar `java -version` y `javac -version` y abrir
-PowerShell en la carpeta que contiene `pom.xml`:
+Instalar un **JDK 17** y comprobar `java -version` y `javac -version`.
+Abrir dos terminales en la raíz del repositorio. El wrapper descarga Maven y
+las dependencias en la primera compilación.
 
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+| Terminal | PowerShell en Windows | Bash en Linux, macOS o Git Bash |
+|---|---|---|
+| 1. Iniciar el microservicio de ajuste | `cd ajuste-service` y luego `.\mvnw.cmd spring-boot:run` | `cd ajuste-service && bash ./mvnw spring-boot:run` |
+| 2. Iniciar la aplicación principal | `.\mvnw.cmd spring-boot:run` | `bash ./mvnw spring-boot:run` |
 
-Abrir http://localhost:8080. En Linux/macOS: `bash ./mvnw spring-boot:run`.
-El wrapper descarga Maven; no se necesita instalarlo por separado. La primera
-compilación necesita internet para descargar dependencias.
-
-Si la terminal integrada de VS Code es **Git Bash**, usar:
-
-```bash
-bash ./mvnw spring-boot:run
-```
+Mantener ambas terminales abiertas. Comprobar el arranque del microservicio en
+[su endpoint de estado](http://localhost:8081/api/v1/estado) y abrir la
+[interfaz de ComparaPrecios](http://localhost:8080).
 
 ### Si BCRP devuelve un error de certificado en Windows
 
@@ -43,7 +41,11 @@ cadena de confianza para el certificado recibido. El origen concreto requiere
 revisar los certificados y la conexión del equipo. La aplicación conserva los
 precios originales y avisa que no pudo ajustarlos.
 
-Como comprobación local, detener la aplicación con `Ctrl+C` y ejecutar en Git Bash:
+Para comprobar la confianza de Java en los certificados de Windows, detener con
+`Ctrl+C` el proceso que consulta al BCRP y reiniciarlo desde su carpeta. En
+modo remoto, ejecutar el siguiente comando en Git Bash desde `ajuste-service/`.
+Si se configuró `ajuste.modo=local`, ejecutarlo desde la raíz para reiniciar la
+aplicación principal.
 
 ```bash
 bash ./mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE"
@@ -56,19 +58,29 @@ terminal. Su resultado en el equipo donde se reportó el error sigue pendiente.
 
 ## Ejecutar las pruebas
 
+Cada aplicación tiene su propio proyecto Maven. Desde la raíz, ejecutar
+ambas verificaciones en PowerShell:
+
 ```powershell
+.\mvnw.cmd -B -ntp clean verify
+cd ajuste-service
 .\mvnw.cmd -B -ntp clean verify
 ```
 
-También se puede abrir `probar.cmd` en Windows. Mantiene la ventana abierta,
-guarda el registro de ejecución y abre el reporte si las pruebas terminan bien.
-En Linux/macOS: `bash ./mvnw -B -ntp clean verify`.
+En Bash, desde la raíz:
 
-Resultados:
+```bash
+bash ./mvnw -B -ntp clean verify
+(cd ajuste-service && bash ./mvnw -B -ntp clean verify)
+```
+
+En Windows, `probar.cmd` ejecuta las pruebas de la aplicación principal,
+guarda su registro y abre el reporte al terminar correctamente.
+Los resultados se guardan dentro de cada proyecto:
 
 - `target/surefire-reports/`: casos ejecutados, fallos y errores.
 - `target/site/jacoco/index.html`: cobertura de código.
-- `target/pruebas-api/`: respuestas generadas por tres pruebas de integración.
+- `target/pruebas-api/` de la aplicación principal: respuestas generadas por tres pruebas de integración.
 
 Las pruebas automáticas usan respuestas HTTP simuladas y los JSON del ZIP
 original. No consultan OECE ni BCRP en línea. El controlador, el negocio,
@@ -79,7 +91,8 @@ Ver `docs/PRUEBAS.md` y `docs/RESULTADOS.md`.
 
 `docs/GITHUB.md` explica cómo clonar el repositorio y trabajar por ramas.
 El workflow `.github/workflows/pruebas.yml` ejecuta `clean verify` con Java 17
-al recibir un push o un pull request, y conserva los reportes como artefactos.
+para cada aplicación al recibir un push o un pull request, y conserva sus
+reportes como artefactos separados.
 El estado de cada ejecución se consulta en Actions. Los resultados locales
 incluidos se identifican por separado en `docs/RESULTADOS.md`.
 

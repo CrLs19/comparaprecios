@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Controlador, negocio, adaptadores y JPA reales; respuestas HTTP externas simuladas. */
 @SpringBootTest(properties = {
     "oece.base-url=https://oece.test", "bcrp.base-url=https://bcrp.test/api",
-    "http.reintentos=0", "spring.datasource.url=jdbc:h2:mem:pruebas;DB_CLOSE_DELAY=-1",
+    "http.reintentos=0", "ajuste.modo=local", "spring.datasource.url=jdbc:h2:mem:pruebas;DB_CLOSE_DELAY=-1",
     "spring.jpa.hibernate.ddl-auto=create-drop", "spring.h2.console.enabled=false"
 })
 @AutoConfigureMockMvc
