@@ -33,3 +33,31 @@ jobs:
             target/surefire-reports/
             target/site/jacoco/
             target/pruebas-api/
+
+  verificar-ajuste-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ajuste-service
+    steps:
+      - uses: actions/checkout@v6
+      - name: Preparar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: ajuste-service/pom.xml
+      - name: Compilar, ejecutar pruebas y medir cobertura del microservicio
+        run: bash ./mvnw -B -ntp clean verify
+      - name: Conservar resultados de esta ejecucion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruebas-ajuste-service-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ajuste-service/target/surefire-reports/
+            ajuste-service/target/site/jacoco/

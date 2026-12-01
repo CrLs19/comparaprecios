@@ -7,9 +7,10 @@ import pe.edu.utp.comparaprecios.api.dto.RespuestaConsulta;
 import pe.edu.utp.comparaprecios.dominio.AjusteTemporal;
 import pe.edu.utp.comparaprecios.dominio.Antecedente;
 import pe.edu.utp.comparaprecios.dominio.EstadoComparabilidad;
-import pe.edu.utp.comparaprecios.dominio.SeriesEconomicas;
 import pe.edu.utp.comparaprecios.integracion.ServicioExternoException;
-import pe.edu.utp.comparaprecios.integracion.bcrp.BcrpAdapter;
+import pe.edu.utp.comparaprecios.negocio.ServicioAjusteTemporal.LoteAjustado;
+import pe.edu.utp.comparaprecios.negocio.ServicioAjusteTemporal.ResultadoAjuste;
+import pe.edu.utp.comparaprecios.negocio.ServicioAjusteTemporal.SolicitudAjuste;
 import pe.edu.utp.comparaprecios.integracion.oece.OeceAdapter;
 import pe.edu.utp.comparaprecios.integracion.oece.ResumenProceso;
 
@@ -37,20 +38,18 @@ public class OrquestadorConsulta {
     private static final ZoneId LIMA = ZoneId.of("America/Lima");
 
     private final OeceAdapter oece;
-    private final BcrpAdapter bcrp;
+    private final ServicioAjusteTemporal ajuste;
     private final ClasificadorComparabilidad clasificador;
-    private final CalculadoraAjuste calculadora;
     private final ExtractorModelo extractor;
     private final TrazabilidadService trazabilidad;
     private final ExecutorService ejecutor;
 
-    public OrquestadorConsulta(OeceAdapter oece, BcrpAdapter bcrp, ClasificadorComparabilidad clasificador,
-                               CalculadoraAjuste calculadora, ExtractorModelo extractor,
+    public OrquestadorConsulta(OeceAdapter oece, ServicioAjusteTemporal ajuste, ClasificadorComparabilidad clasificador,
+                               ExtractorModelo extractor,
                                TrazabilidadService trazabilidad, ExecutorService ejecutorDetalle) {
         this.oece = oece;
-        this.bcrp = bcrp;
+        this.ajuste = ajuste;
         this.clasificador = clasificador;
-        this.calculadora = calculadora;
         this.extractor = extractor;
         this.trazabilidad = trazabilidad;
         this.ejecutor = ejecutorDetalle;
@@ -104,21 +103,24 @@ public class OrquestadorConsulta {
                 .toList();
         if (!utilizables.isEmpty()) {
             try {
-                YearMonth desdeMes = utilizables.stream().map(this::periodoOrigen).min(Comparator.naturalOrder()).orElseThrow();
-                SeriesEconomicas series = bcrp.obtenerSeries(desdeMes, YearMonth.now(LIMA));
-                referencia = series.ultimoPeriodoComun()
-                        .orElseThrow(() -> new ServicioExternoException(BcrpAdapter.FUENTE, "sin datos publicados en el rango", null));
-                for (Antecedente a : utilizables) {
-                    try {
-                        a.setAjuste(calculadora.ajustar(a.getPrecioUnitario(), periodoOrigen(a), referencia, series));
-                    } catch (IllegalArgumentException e) {
-                        advertencias.add(a.getOcid() + ": " + e.getMessage());
+                List<SolicitudAjuste> solicitudes = utilizables.stream()
+                        .map(a -> new SolicitudAjuste(a.getOcid(), a.getPrecioUnitario(), periodoOrigen(a)))
+                        .toList();
+                LoteAjustado lote = ajuste.ajustarLote(solicitudes);
+                referencia = lote.referencia();
+                for (int i = 0; i < utilizables.size(); i++) {
+                    ResultadoAjuste r = lote.resultados().get(i);
+                    if (r.ajuste() != null) {
+                        utilizables.get(i).setAjuste(r.ajuste());
+                    } else {
+                        advertencias.add(utilizables.get(i).getOcid() + ": " + r.error());
                     }
                 }
                 estadoBcrp = "OK";
             } catch (ServicioExternoException e) {
                 estadoBcrp = "NO DISPONIBLE";
-                advertencias.add("No se pudo consultar el BCRP (" + e.getMessage() + "). Los precios se muestran sin actualizar.");
+                advertencias.add("No se pudo consultar " + ("BCRP".equals(e.getFuente()) ? "el BCRP" : "el servicio de ajuste")
+                        + " (" + e.getMessage() + "). Los precios se muestran sin actualizar.");
             }
         }
 
@@ -146,9 +148,12 @@ public class OrquestadorConsulta {
         Antecedente a = clasificador.clasificar(oece.obtenerDetalle(ocid));
         if (a.getEstado() == EstadoComparabilidad.UTILIZABLE) {
             try {
-                SeriesEconomicas series = bcrp.obtenerSeries(periodoOrigen(a), YearMonth.now(LIMA));
-                series.ultimoPeriodoComun().ifPresent(ref ->
-                        a.setAjuste(calculadora.ajustar(a.getPrecioUnitario(), periodoOrigen(a), ref, series)));
+                ResultadoAjuste r = ajuste.ajustarLote(
+                        List.of(new SolicitudAjuste(ocid, a.getPrecioUnitario(), periodoOrigen(a)))).resultados().get(0);
+                if (r.ajuste() == null) {
+                    throw new IllegalArgumentException(r.error());
+                }
+                a.setAjuste(r.ajuste());
             } catch (ServicioExternoException e) {
                 log.warn("Proceso {} sin ajuste: {}", ocid, e.getMessage());
             }
@@ -162,10 +167,7 @@ public class OrquestadorConsulta {
         if (fin.isBefore(origen)) {
             throw new IllegalArgumentException("El periodo de destino no puede ser anterior al de origen");
         }
-        SeriesEconomicas series = bcrp.obtenerSeries(origen, fin);
-        YearMonth ref = destino != null ? destino
-                : series.ultimoPeriodoComun().orElseThrow(() -> new IllegalArgumentException("Sin datos del BCRP"));
-        return calculadora.ajustar(monto, origen, ref, series);
+        return ajuste.ajustar(monto, origen, destino);
     }
 
     private YearMonth periodoOrigen(Antecedente a) {
