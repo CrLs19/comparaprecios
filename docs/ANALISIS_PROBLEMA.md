@@ -35,7 +35,7 @@ Motivos más comunes para no usar un proceso:
 ## Caso Ate
 
 Municipalidad Distrital de Ate – Vitarte, tóner TK3432, julio de 2024:
-136 unidades por S/ 75 056,00, es decir S/ 551,89 por unidad.
+136 unidades por S/ 75 056,50, es decir S/ 551,89 por unidad.
 
 Llevado a junio de 2026:
 
