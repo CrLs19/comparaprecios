@@ -132,4 +132,4 @@ Con las dos aplicaciones encendidas y consultas reales a OECE y BCRP, la búsque
 TONER con modelo TK-3432 devolvió el caso Ate (S/ 551,89 por unidad) con ajuste a
 2026-10: IPC 588,44 y TC 504,67.
 
-Ejecución en GitHub Actions: (pegar el enlace del check del PR)
+https://github.com/CrLs19/comparaprecios/actions/runs/46831775879
