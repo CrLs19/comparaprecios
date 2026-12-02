@@ -9,7 +9,7 @@ y calcula referencias separadas de ajuste con IPC y tipo de cambio del BCRP.
 
 ## Tecnología de esta entrega
 
-- Java 25, Spring Boot 3.3.5 y Maven 3.9.9.
+- Java 17, Spring Boot 3.3.5 y Maven 3.9.9.
 - Spring MVC, validación Jakarta y Spring Data JPA.
 - H2 en memoria para desarrollo; perfil PostgreSQL configurable.
 - Interfaz HTML y JavaScript.
