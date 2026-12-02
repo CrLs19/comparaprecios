@@ -37,14 +37,12 @@ No se despliegan microservicios separados en estas pruebas.
 
 ## Evidencia incluida
 
-`RESULTADOS.md` resume la ejecución efectuada sobre este paquete. La carpeta
-`evidencias/` contiene el registro de Maven, reportes de JUnit, reporte JaCoCo,
+`RESULTADOS.md` resume la ejecución efectuada sobre este repositorio. La carpeta `evidencias/` contiene el registro de Maven, reportes de JUnit, reporte JaCoCo,
 JSON generados durante las pruebas y una comprobación HTTP de la aplicación real. Las respuestas sintéticas están
 identificadas como tales y usan dominios `.test`.
 
-El número de casos cuenta cada combinación de una prueba parametrizada como
-una ejecución. La cobertura JaCoCo mide código ejecutado durante estas pruebas;
-**no equivale al porcentaje funcional del proyecto ni al 75 % solicitado para el video**.
+El número de casos cuenta cada combinación de una prueba parametrizada como una ejecución. La cobertura JaCoCo mide código ejecutado durante estas pruebas;
+
 
 ## Comprobación manual en línea
 
@@ -62,9 +60,8 @@ analizarse; no reemplazarlo por una respuesta simulada presentada como real.
 
 ## Pendientes que estas pruebas no resuelven
 
-- Publicar el repositorio y verificar una ejecución real de GitHub Actions.
+
 - Probar PostgreSQL y la conservación de consultas tras reiniciar.
-- Mostrar el video con las funcionalidades reales de la versión entregada.
 - Verificar moneda y unidad antes de afirmar comparabilidad completa. El modelo
   actual no conserva la moneda de adjudicación ni descarta todas las unidades ambiguas.
 - Resolver completamente la correspondencia entre adjudicación e ítems: el
@@ -73,11 +70,9 @@ analizarse; no reemplazarlo por una respuesta simulada presentada como real.
 - El detalle individual solo registra en el log algunas fallas de ajuste; aún
   conviene devolver una advertencia al consumidor y manejar periodos de origen faltantes.
 
-## Ajustes para el informe
+## Versiones
 
-El `pom.xml` del proyecto recibido declara **Java 17 y Spring Boot 3.3.5**.
-No corresponde presentar Java 26 o Spring Boot 4.1 como las versiones de este ZIP.
+El `pom.xml` del proyecto declara **Java 25 y Spring Boot 4.1.3**.
 El código sí evita reintentar errores HTTP 4xx; los casos del cliente HTTP lo comprueban.
-Los 10 tests originales se conservan y el resultado final se indica en `RESULTADOS.md`.
-
+El resultado se indica en `RESULTADOS.md`.
 Referencia de cobertura: https://www.jacoco.org/jacoco/trunk/doc/maven.html

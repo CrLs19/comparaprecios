@@ -4,7 +4,7 @@ Microservicio de ComparaPrecios Perú. Recibe un monto histórico y un periodo d
 Metropolitana (PN38705PM) y el tipo de cambio promedio (PN01207PM) y devuelve el monto expresado en moneda de otro
 periodo con **dos criterios**: IPC y tipo de cambio.
 
-- Aplicación Spring Boot 3.3.5 / Java 17 **independiente** (su propio `pom.xml`, `mvnw`, proceso y puerto **8081**).
+- Aplicación Spring Boot 4.1.3 / Java 25 **independiente** (su propio `pom.xml`, `mvnw`, proceso y puerto **8081**).
 - Única dependencia externa: BCRPData. No usa base de datos ni conoce a la OECE.
 - La aplicación principal (puerto 8080) lo invoca por HTTP desde `AjusteRemoto`.
 
