@@ -1,6 +1,7 @@
+# Gobernanza de servicios
 responsable: Denny Alexander Fernández Montalvo
 ## Versionamiento
-Todas las rutas empiezan con /api/v1, tanto en la app principal 'AntecedenteController' como en ajuste-service 'AjusteController'.
+Todas las rutas empiezan con /api/v1, tanto en la app principal `AntecedenteController` como en ajuste-service `AjusteController`.
 Si la API cambia, se puede crear /api/v2 sin romper a quien usa la v1.
 
 ## Validación
