@@ -46,7 +46,7 @@ public class OeceAdapter {
         int pagina = 1;
         boolean haySiguiente = true;
         while (haySiguiente && pagina <= maxPaginas) {
-            String url = UriComponentsBuilder.fromHttpUrl(baseUrl + "/api/v1/search")
+            String url = UriComponentsBuilder.fromUriString(baseUrl + "/api/v1/search")
                     .queryParam("search", termino)
                     .queryParam("source", source)
                     .queryParam("format", "json")

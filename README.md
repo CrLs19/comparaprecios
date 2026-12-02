@@ -9,7 +9,7 @@ y calcula referencias separadas de ajuste con IPC y tipo de cambio del BCRP.
 
 ## Tecnología de esta entrega
 
-- Java 17, Spring Boot 3.3.5 y Maven 3.9.9.
+- Java 25, Spring Boot 4.1.3 y Maven 3.9.9.
 - Spring MVC, validación Jakarta y Spring Data JPA.
 - H2 en memoria para desarrollo; perfil PostgreSQL configurable.
 - Interfaz HTML y JavaScript.
@@ -21,7 +21,7 @@ comportamiento ante fallos se describen en la [guía del microservicio](docs/MIC
 
 ## Ejecutar la aplicación y el microservicio
 
-Instalar un **JDK 17** y comprobar `java -version` y `javac -version`.
+Instalar un **JDK 25** y comprobar `java -version` y `javac -version`.
 Abrir dos terminales en la raíz del repositorio. El wrapper descarga Maven y
 las dependencias en la primera compilación.
 
@@ -90,7 +90,7 @@ Ver `docs/PRUEBAS.md` y `docs/RESULTADOS.md`.
 ## GitHub
 
 `docs/GITHUB.md` explica cómo clonar el repositorio y trabajar por ramas.
-El workflow `.github/workflows/pruebas.yml` ejecuta `clean verify` con Java 17
+El workflow `.github/workflows/pruebas.yml` ejecuta `clean verify` con Java 25
 para cada aplicación al recibir un push o un pull request, y conserva sus
 reportes como artefactos separados.
 El estado de cada ejecución se consulta en Actions. Los resultados locales

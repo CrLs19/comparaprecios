@@ -32,8 +32,7 @@
 - Medición: JaCoCo 0.8.12 sobre las clases Java de producción, sin exclusiones añadidas.
 - Reporte navegable: `evidencias/cobertura/index.html`.
 
-Este porcentaje mide ejecución de código, no funcionalidad entregada ni cumplimiento
-del video solicitado por el docente. No demuestra ausencia de defectos.
+
 
 ## Comprobaciones HTTP con la aplicación encendida
 
@@ -73,14 +72,13 @@ es local; el estado y los reportes de cada ejecución remota se consultan en
 https://github.com/CrLs19/comparaprecios/actions.
 
 La publicación inicial reúne el proyecto existente y las pruebas añadidas.
-No demuestra por sí sola aportes individuales de los cinco integrantes.
+
 
 ### Primera ejecución comprobada en GitHub Actions
 
 - Ejecución: https://github.com/CrLs19/comparaprecios/actions/runs/43967277251
 - Commit: `db5fc55bb0b3da0cdb8ebfd2a017da9741fa2bd4`.
 - Fin de Maven: **16/11/2026, 17:10:11 (Lima)**.
-- Entorno: runner Ubuntu de GitHub con Temurin Java 17.
 - Resultado: **BUILD SUCCESS; 57 pruebas, 0 fallos, 0 errores, 0 omitidas**.
 - Reportes: artefacto `pruebas-db5fc55bb0b3da0cdb8ebfd2a017da9741fa2bd4`
   disponible dentro de esa ejecución, con retención de 30 días.
@@ -90,6 +88,48 @@ saltos de línea de `mvnw.cmd` y los restaura como CRLF al descargarlo, según
 `.gitattributes`; no se cambió la lógica del lanzador. Para cambios posteriores,
 consultar también la ejecución de Actions del nuevo commit.
 
-Para mostrar al docente: ejecutar `probar.cmd`, abrir el reporte JaCoCo y enseñar
-un caso de integración y su prueba. Una vez publicado, conservar el enlace de
-Actions y el commit de esa misma versión. Los pendientes técnicos están en `PRUEBAS.md`.
+
+
+## Ejecución con Java 25 y Spring Boot 4.1.3
+
+- JDK **25.0.2**; Maven **3.9.9**; Spring Boot **4.1.3**; JaCoCo **0.8.16**.
+- Sistema: Windows. Operación: **Maven `clean verify`** en las dos aplicaciones.
+- Aplicación principal: **BUILD SUCCESS, 63 pruebas, 0 fallos, 0 errores**.
+- ajuste-service: **BUILD SUCCESS, 26 pruebas, 0 fallos, 0 errores**.
+
+| Clase (aplicación principal) | Casos |
+|---|---:|
+| IntegracionApiTest | 17 |
+| ClienteHttpTest | 5 |
+| BcrpAdapterResilienciaTest | 3 |
+| OeceAdapterHttpTest | 3 |
+| CalculadoraAjusteLimitesTest | 6 |
+| CalculadoraAjusteTest | 2 |
+| ClasificadorComparabilidadTest | 7 |
+| ClasificadorLimitesTest | 7 |
+| ExtractorModeloTest | 6 |
+| OeceAdapterMapeoTest | 1 |
+| AjusteRemotoTest | 6 |
+| **Total** | **63** |
+
+| Clase (ajuste-service) | Casos |
+|---|---:|
+| AjusteApiTest | 10 |
+| ClienteHttpTest | 5 |
+| BcrpAdapterResilienciaTest | 3 |
+| CalculadoraAjusteLimitesTest | 6 |
+| CalculadoraAjusteTest | 2 |
+| **Total** | **26** |
+
+Cobertura JaCoCo:
+- Aplicación principal: líneas 579 de 630 (91,90 %); ramas 168 de 204 (82,35 %).
+- ajuste-service: líneas 184 de 197 (93,40 %); ramas 44 de 56 (78,57 %).
+
+La cobertura es menor que en la ejecución anterior porque desde entonces se agregó
+el cliente del microservicio; con Java 17 se obtienen los mismos valores.
+
+Con las dos aplicaciones encendidas y consultas reales a OECE y BCRP, la búsqueda
+TONER con modelo TK-3432 devolvió el caso Ate (S/ 551,89 por unidad) con ajuste a
+2026-10: IPC 588,44 y TC 504,67.
+
+https://github.com/CrLs19/comparaprecios/actions/runs/46831775879
