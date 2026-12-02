@@ -18,12 +18,13 @@ Hacia ajuste-service: 3 s para conectar y 60 s para leer. Es más tiempo porque 
 http.reintentos=2, o sea 3 intentos en total.
 Entre intentos espera cada vez un poco más -> 0,5 s, luego 1 s.
 Un error 4xx no se reintenta: la petición está mal hecha y repetirla daría el mismo error.
+
 ## Carga sobre la OECE
 Se leen 6 detalles en paralelo (oece.hilos-detalle=6).
 Espera máximo 30 segundos por cada detalle.
 
 ## Degradación
-Si falla el BCRP o ajuste-service: la búsqueda responde igual (HTTP 200), con los precios sin ajustar y estadoBcrp como "NO DISPONIBLE" y una advertencia que bcrp no esta disponible.
+Si falla el BCRP o ajuste-service: la búsqueda responde igual (HTTP 200), con los precios sin ajustar y estadoBcrp como "NO DISPONIBLE" y una advertencia de que no se pudo hacer el ajuste.
 Si falla la OECE: responde HTTP 503, porque no hay datos disponibles.
 
 ## Errores
@@ -46,3 +47,8 @@ Se usa H2 en memoria, así que el historial se borra al cerrar la aplicación.
 
 ## Control de cambios
 - Ramas por integrante, pull request a main y pruebas en GitHub Actions en `.github/workflows/pruebas.yml`
+
+## Pendiente
+- Caché: cada búsqueda vuelve a consultar a la OECE y al BCRP.
+- Autenticación: la API no pide usuario ni contraseña.
+- Historial permanente: el perfil PostgreSQL existe, pero no se comprobó que el historial se conserve al reiniciar.
